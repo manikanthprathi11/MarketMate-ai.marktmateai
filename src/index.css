@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #09090d;
+    --bg-sidebar: #0e0e14;
+    --bg-card: #121218;
+    --bg-input: #0b0b10;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --accent-lavender: #b794f4;
+    --accent-lavender-soft: #c4b5fd;
+    --accent-emerald: #34d399;
+    --text-primary: #f4f4f8;
+    --text-secondary: #a1a1b5;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #09090d;
+    color: #f4f4f8;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #09090d;
+    color: #f4f4f8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  background-color: #121218;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.5rem;
+}
+
+.bento-card-hover {
+  background-color: #121218;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.5rem;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card-hover:hover {
+  border-color: rgba(183, 148, 244, 0.42);
+  box-shadow: 0 0 0 1px rgba(183, 148, 244, 0.16), 0 14px 36px -14px rgba(183, 148, 244, 0.24);
+  transform: translateY(-2px);
+}
+
+.nixt-hero-glow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background:
+    radial-gradient(ellipse 90% 95% at 24% 18%, rgba(255, 255, 255, 0.94) 0%, rgba(243, 232, 255, 0.92) 34%, rgba(196, 181, 253, 0.84) 64%, rgba(142, 108, 232, 0.45) 88%, rgba(28, 20, 50, 0.92) 100%),
+    radial-gradient(ellipse 65% 75% at 86% 12%, #ffffff 0%, #e9d8fd 36%, #b794f4 72%, #1d1533 100%),
+    linear-gradient(135deg, #f6f0ff 0%, #dcd0ff 48%, #b794f4 82%, #291c4a 100%);
+  color: #0b0b10;
+}
+
+.dark-input {
+  width: 100%;
+  background-color: #0b0b10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.875rem;
+  color: #f4f4f8;
+  padding: 0.6875rem 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.35rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dark-input::placeholder {
+  color: #6b6b80;
+}
+
+.dark-input:focus {
+  outline: none;
+  border-color: #b794f4;
+  box-shadow: 0 0 0 3px rgba(183, 148, 244, 0.2);
+}
+
+.dark-input option {
+  background-color: #121218;
+  color: #f4f4f8;
+}
+
+.btn-lavender {
+  background-color: #b794f4;
+  color: #0b0b10;
+  font-weight: 600;
+  border-radius: 0.875rem;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-lavender:hover:not(:disabled) {
+  background-color: #c4b5fd;
+  box-shadow: 0 8px 24px -8px rgba(183, 148, 244, 0.55);
+}
+
+.btn-lavender:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-lavender:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost-dark {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #e4e4ee;
+  font-weight: 500;
+  border-radius: 0.875rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn-ghost-dark:hover:not(:disabled) {
+  background-color: rgba(183, 148, 244, 0.12);
+  border-color: rgba(183, 148, 244, 0.35);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card-hover,
+  .btn-lavender,
+  .btn-ghost-dark {
+    transition: none;
+    transform: none;
+  }
+}

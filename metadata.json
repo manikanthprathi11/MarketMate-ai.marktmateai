@@ -1,0 +1,6 @@
+{
+  "name": "MarketMate AI – Smart Marketing Assistant for Small Businesses",
+  "description": "All-in-one AI marketing command center for small businesses: product catalog, content studio, campaign planner, local buyer personas, margin-safe offers, and ROI analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
